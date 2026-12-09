@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voting demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:420px;margin:30px auto;padding:0 16px}
+button{padding:12px 18px;font-size:16px;margin:6px 6px 6px 0;border-radius:8px;border:1px solid #888;background:#fff;cursor:pointer}#r{margin-top:16px;font-weight:600}</style>
+</head><body>
+<h2>Aapka favourite kaun?</h2>
+<button onclick="vote('A')">Option A</button><button onclick="vote('B')">Option B</button>
+<div id="r"></div>
+<script src="/otp-widget.js"></script>
+<script>
+async function vote(choice){
+  const r = document.getElementById('r');
+  try {
+    const { token } = await OtpLogin.verify();      // 1. WhatsApp OTP
+    await OtpLogin.claimVote(token);                // 2. ek number = ek vote
+    /* 3. YAHAN apna purana vote-save code chalayein, e.g. saveVote(choice) */
+    r.textContent = '✅ Aapka vote ' + choice + ' ke liye darj ho gaya!';
+  } catch (e) { if (e.message !== 'cancelled') r.textContent = '❌ ' + e.message; }
+}
+</script></body></html>

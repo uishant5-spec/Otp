@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: whatsapp-otp
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: DEV_MODE
+        value: "1"
+      - key: OTP_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGIN
+        value: "*"
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_ID
+        sync: false
